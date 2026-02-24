@@ -1,4 +1,8 @@
+# .gitignore
+
 .idea
+.DS_Store
 
 data/seeder_data.csv
 data/dataset.csv
+src/.DS_Store

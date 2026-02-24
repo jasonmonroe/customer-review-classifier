@@ -13,7 +13,7 @@
 # <p>📅 September 15-28, 2025</p>
 # 
 # 
-# <p>🗂️ cr_notebook.html</p>
+# <p>🗂️ customer_review_classifier_notebook.html</p>
 # 
 # ---
 

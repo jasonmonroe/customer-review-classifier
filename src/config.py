@@ -3,16 +3,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-# ... existing code ...
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 MODELS_DIR = PROJECT_ROOT / "models"
 
-DEFAULT_DATA_PATH = str(DATA_DIR / "source_data.csv")
+SOURCE_DATA = str(DATA_DIR / "source_data.csv")
+DEFAULT_DATA_PATH = SOURCE_DATA
 DEFAULT_MODEL_DIR = str(MODELS_DIR)
 DEFAULT_MODEL_NAME = "sentiment_model.joblib"
-
+SECS_IN_MIN = 60
+MSEC = 1000
 
 @dataclass(frozen=True)
 class ColumnCandidates:

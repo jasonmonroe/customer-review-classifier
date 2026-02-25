@@ -1,48 +1,80 @@
-import argparse
+# src/utils.py
 
-from src.config import (
-    DEFAULT_DATA_PATH,
-    DEFAULT_MODEL_DIR,
-    DEFAULT_MODEL_NAME,
-)
-from src.data_loader import load_reviews_csv, split_dataset
-from src.eda import print_basic_overview
-from src.modeling import evaluate, save_model, train_model
-from src.seeder import set_seed
+import time
+import random
+from pathlib import Path
+from src.config import *
+
+# ==================================
+#  HELPER FUNCTIONS
+# ==================================
+
+# --- Functions --- #
+def get_run_id() -> str:
+    """ Generates a unique ID for the current run. """
+    return 'RUN ID: ' + str(random.randint(10000, 99999))
 
 
-def build_arg_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Customer review sentiment classifier")
-    p.add_argument("--data", default=DEFAULT_DATA_PATH, help="Path to source CSV")
-    p.add_argument("--model-dir", default=DEFAULT_MODEL_DIR, help="Directory to store the trained model")
-    p.add_argument("--model-name", default=DEFAULT_MODEL_NAME, help="Model file name")
-    p.add_argument("--seed", type=int, default=42, help="Random seed")
-    p.add_argument("--test-size", type=float, default=0.2, help="Test split ratio")
-    p.add_argument("--eda", action="store_true", help="Print a quick dataset overview and exit")
+def start_timer() -> float:
+    """
+    Start a timer
+    """
+    return time.time()
+
+
+def get_time(start_time_float: float) -> str:
+    diff = abs(time.time() - start_time_float)
+    _, remainder = divmod(diff, SECS_IN_MIN*SECS_IN_MIN)
+    minutes, seconds = divmod(remainder, SECS_IN_MIN)
+    fractional_seconds = seconds - int(seconds)
+
+    ms = fractional_seconds * MSEC
+    return f"{int(minutes)}m {int(seconds)}s {int(ms)}ms"
+
+
+def show_timer(start_time_int: float) -> None:
+    print(f"Run Time: {get_time(start_time_int)}")
+
+
+def show_banner(title: str, section: str = '') -> None:
+    """Prints a stylized banner for console readability."""
+    padding = 2
+    strlen = len(title) + padding
+    line = '+-' + '-' * strlen + '-+'
+
+    print('')
+    print(line)
+    print('|  ' + title.upper() + '  |')
+    print(line)
+
+    if section:
+        print('| ' + section)
+
+    print('')
+
+# --- Filesystem helpers --- #
+
+def ensure_dir(dirpath: str | Path) -> Path:
+    """Ensure the directory exists and return it as a Path.
+
+    If a file path is passed (path has a suffix like '.csv'), its parent directory
+    will be created and returned.
+    """
+    p = Path(dirpath)
+    # If path looks like a file (has a suffix), use its parent directory
+    if p.suffix:
+        p = p.parent
+    p.mkdir(parents=True, exist_ok=True)
     return p
 
+# --- Plot helpers (kept minimal) --- #
 
-def main() -> None:
-    args = build_arg_parser().parse_args()
-    set_seed(args.seed)
+def save_figure(fig, out_path: str | Path) -> None:
+    # import matplotlib lazily so utils doesn't require heavy deps on import
+    import matplotlib.pyplot as plt
 
-    df = load_reviews_csv(args.data)
-
-    if args.eda:
-        print_basic_overview(df)
-        return
-
-    train_df, test_df = split_dataset(df, test_size=args.test_size, random_state=args.seed)
-
-    model = train_model(train_df)
-    metrics = evaluate(model, test_df)
-    print(metrics["report"])
-    print(f"accuracy={metrics['accuracy']:.4f}")
-
-    out_path = save_model(model, model_dir=args.model_dir, model_name=args.model_name)
-    print(f"Saved model to: {out_path}")
-
-
-if __name__ == "__main__":
-    main()
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, bbox_inches='tight')
+    plt.close(fig)
 

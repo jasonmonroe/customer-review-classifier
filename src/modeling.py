@@ -20,7 +20,7 @@ def build_model() -> Pipeline:
     return Pipeline(
         steps=[
             ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_df=0.95)),
-            ("clf", LogisticRegression(max_iter=2000, n_jobs=1)),
+            ("clf", LogisticRegression(max_iter=2000)),
         ]
     )
 
@@ -34,10 +34,10 @@ def train_model(train_df: pd.DataFrame) -> Pipeline:
 
 def evaluate(model: Pipeline, test_df: pd.DataFrame) -> dict:
     x_test, y_test = get_text_and_labels(test_df)
-    preds = model.predict(x_test)
+    predictions = model.predict(x_test)
 
-    report = classification_report(y_test, preds, digits=4)
-    acc = accuracy_score(y_test, preds)
+    report = classification_report(y_test, predictions, digits=4)
+    acc = accuracy_score(y_test, predictions)
 
     return {"accuracy": acc, "report": report}
 

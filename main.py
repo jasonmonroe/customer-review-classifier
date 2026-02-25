@@ -58,7 +58,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         from src.eda import print_basic_overview, generate_charts
 
         print_basic_overview(df)
-        # attempt to generate charts, but handle missing deps
+        # attempt to generate charts but handle missing deps
         try:
             outputs = generate_charts(df)
             print("Generated charts:")
@@ -72,7 +72,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     from src.modeling import evaluate, save_model, train_model
 
     train_df, test_df = split_dataset(df, test_size=args.test_size, random_state=args.seed_value or 42)
-
+    print(f"Loaded {len(train_df)} training samples and {len(test_df)} test samples.")
     model = train_model(train_df)
     metrics = evaluate(model, test_df)
     print(metrics["report"])

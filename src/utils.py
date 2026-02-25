@@ -54,7 +54,7 @@ def show_banner(title: str, section: str = '') -> None:
 
 # --- Filesystem helpers --- #
 
-def ensure_dir(dirpath: str | Path) -> Path:
+def ensure_dir(dirpath: str) -> Path:
     """Ensure the directory exists and return it as a Path.
 
     If a file path is passed (path has a suffix like '.csv'), its parent directory
@@ -69,7 +69,7 @@ def ensure_dir(dirpath: str | Path) -> Path:
 
 # --- Plot helpers (kept minimal) --- #
 
-def save_figure(fig, out_path: str | Path) -> None:
+def save_figure(fig, out_path: str) -> None:
     # import matplotlib lazily so utils doesn't require heavy deps on import
     import matplotlib.pyplot as plt
 

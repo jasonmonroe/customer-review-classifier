@@ -58,15 +58,15 @@ def first_existing_column(columns: pd.Index, candidates: tuple[str, ...]) -> str
     return None
 
 
-def get_text_and_labels(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
-    text_col = first_existing_column(df.columns, COLUMNS.text)
-    label_col = first_existing_column(df.columns, COLUMNS.label)
-    if text_col is None or label_col is None:
+def get_text_and_labels(df):
+    """Extract text and labels from dataframe."""
+    required_cols = ['review_text', 'review_sentiment']
+
+    if not all(col in df.columns for col in required_cols):
         raise ValueError("Dataset missing required text/label columns.")
 
-    X = df[text_col].fillna("").map(clean_text)
-    y = df[label_col].astype(str).str.strip()
+    x = df['review_text'].values
+    y = df['review_sentiment'].values
 
-    # Drop rows with empty labels
-    mask = y.ne("") & y.notna()
-    return X[mask], y[mask]
+    return x, y
+

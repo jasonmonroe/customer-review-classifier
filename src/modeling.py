@@ -46,6 +46,7 @@ def save_model(model: Pipeline, model_dir: str, model_name: str) -> str:
     out_dir = ensure_dir(model_dir)
     out_path = out_dir / model_name
     dump(model, out_path)
+
     return str(out_path)
 
 

@@ -5,6 +5,8 @@ from pathlib import Path
 from src import seeder
 from src.config import DEFAULT_DATA_PATH, DEFAULT_MODEL_DIR, DEFAULT_MODEL_NAME, DATA_DIR
 
+# Lazy imports for heavy modules so --seed can work in minimal env
+from src.pre_processing import load_data, split_dataset
 
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Customer review classifier CLI")
@@ -15,6 +17,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--test-size", type=float, default=0.2, help="Test set fraction for train/test split")
     p.add_argument("--model-dir", type=str, default=DEFAULT_MODEL_DIR, help="Directory to save trained model")
     p.add_argument("--model-name", type=str, default=DEFAULT_MODEL_NAME, help="Filename for saved model")
+
     return p
 
 
@@ -49,9 +52,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Error with data path: {e}")
         return 2
 
-    # Lazy imports for heavy modules so --seed can work in minimal env
-    from src.pre_processing import load_data, split_dataset
-
     df = load_data(str(data_path))
 
     if args.eda:
@@ -73,6 +73,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     train_df, test_df = split_dataset(df, test_size=args.test_size, random_state=args.seed_value or 42)
     print(f"Loaded {len(train_df)} training samples and {len(test_df)} test samples.")
+
     model = train_model(train_df)
     metrics = evaluate(model, test_df)
     print(metrics["report"])

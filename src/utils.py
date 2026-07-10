@@ -4,6 +4,7 @@ import time
 import random
 from pathlib import Path
 from src.config import *
+import matplotlib.pyplot as plt
 
 # ==================================
 #  HELPER FUNCTIONS
@@ -71,7 +72,7 @@ def ensure_dir(dirpath: str) -> Path:
 
 def save_figure(fig, out_path: str) -> None:
     # import matplotlib lazily so utils doesn't require heavy deps on import
-    import matplotlib.pyplot as plt
+
 
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)

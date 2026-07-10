@@ -39,6 +39,7 @@ def split_dataset(df: pd.DataFrame, test_size: float = 0.2, random_state: int = 
 def merge_seeder_data(df_sample: pd.DataFrame) -> pd.DataFrame:
     df_seeder = pd.read_csv(SEEDER_FILE)
     df_combined = pd.concat([df_sample, df_seeder]).drop_duplicates().reset_index(drop=True)
+    Path(DATASET_FILE).parent.mkdir(parents=True, exist_ok=True)
     df_combined.to_csv(DATASET_FILE, index=False)
     return df_combined
 
@@ -60,13 +61,13 @@ def first_existing_column(columns: pd.Index, candidates: tuple[str, ...]) -> str
 
 def get_text_and_labels(df):
     """Extract text and labels from dataframe."""
-    required_cols = ['review_text', 'review_sentiment']
+    text_col = first_existing_column(df.columns, ('review_text', 'text', 'content'))
+    label_col = first_existing_column(df.columns, ('review_sentiment', 'sentiment', 'label'))
 
-    if not all(col in df.columns for col in required_cols):
+    if not text_col or not label_col:
         raise ValueError("Dataset missing required text/label columns.")
 
-    x = df['review_text'].values
-    y = df['review_sentiment'].values
+    x = df[text_col].values
+    y = df[label_col].values
 
     return x, y
-

@@ -1,8 +1,12 @@
 # .gitignore
 
 .idea
+.vscode
 .DS_Store
 
 data/seeder_data.csv
 data/dataset.csv
 src/.DS_Store
+
+venv
+.venv

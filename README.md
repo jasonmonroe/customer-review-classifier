@@ -120,6 +120,3 @@ python main.py --data data/seeder_data.csv --test-size 0.25 --model-dir models/ 
 ```bash
 python main.py --eda --test-size 0.15 --model-name custom_adaboost.joblib
 ```
-
-
-```

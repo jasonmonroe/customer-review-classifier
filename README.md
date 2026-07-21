@@ -1,6 +1,6 @@
 # Customer Review Classification & Summarization
 
-![Hero Image](data/cust-rev-class-summ-hero.png)
+![Hero Image](data/hero.png)
 
 In the contemporary digital landscape, customer reviews serve as a critical indicator of consumer satisfaction for e-commerce platforms and online service providers. Aspect-based Sentiment Analysis enables fine-grained evaluation of customer feedback by isolating sentiments related to specific features or attributes (e.g., display quality, keyboard responsiveness, or customer support).
 
@@ -74,42 +74,52 @@ cd customer-review-classifier
 
 ## Run script
 ```
-+------------------------------------------------------------------------------------------------------------------+
-| Flag         | Type                 | Default              | Description                                          |
-+------------------------------------------------------------------------------------------------------------------+
-| --seed       | flag                 | False                | Triggers the seeder to generate synthetic dataset at data/seeder_data.csv.
-| --seed-value | int                  | None                 | Optional integer seed value for Random Number Generator (RNG) when seeding data.
-| --eda        | flag                 | False                | Performs Exploratory Data Analysis and outputs dataset summary overview statistics.
-| --data       | str                  | data/source_data.csv | File path to input CSV data file.
-| --test-size  | float                | 0.2                  | Fraction of dataset to allocate for model testing split (range: 0.0 to 1.0).
-| --model-dir  | str                  | Config default       | Target directory where the trained model artifact will be saved.
-| --model-name | str                  | Config default       | Output filename for the saved model artifact.
-+------------------------------------------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------------------------------------------------------------+
+| Flag         | Type  | Default              | Description                                                                          |
++-----------------------------------------------------------------------------------------------------------------------------------+
+| --seed       | flag  | False                | Triggers the seeder to generate synthetic dataset at data/seeder_data.csv.          |
+| --seed-value | int   | None                 | Optional integer seed value for Random Number Generator (RNG) when seeding data.    |
+| --eda        | flag  | False                | Performs Exploratory Data Analysis and outputs dataset summary overview statistics. |
+| --data       | str   | data/source_data.csv | File path to input CSV data file.                                                   |
+| --test-size  | float | 0.2                  | Fraction of dataset to allocate for model testing split (range: 0.0 to 1.0).        |
+| --model-dir  | str   | Config default       | Target directory where the trained model artifact will be saved.                    |
+| --model-name | str   | Config default       | Output filename for the saved model artifact.                                       |
++-----------------------------------------------------------------------------------------------------------------------------------+
+```
 
 Usage Examples
 1. Standard Run with Default Parameters
 Runs the default pipeline using data/source_data.csv:
 
-Bash
+```bash
 python main.py
+```
+
 2. Generate Synthetic Data with a Specific Seed
 Runs the seeder utility to create synthetic data using a fixed random seed for reproducibility:
 
-Bash
+```bash
 python main.py --seed --seed-value 42
+```
+
 3. Run Exploratory Data Analysis (EDA)
 Prints summary statistics and analysis for a specified CSV dataset:
 
-Bash
+```bash
 python main.py --eda --data data/source_data.csv
+```
+
 4. Train Model with Custom Dataset and Split Configuration
 Train the classification model using custom data, test split ratio, and save destination:
 
-Bash
+```bash
 python main.py --data data/seeder_data.csv --test-size 0.25 --model-dir models/ --model-name sentiment_model.joblib
+```
+
 5. Combined Workflow (EDA + Custom Train/Test Split)
-Bash
+```bash
 python main.py --eda --test-size 0.15 --model-name custom_adaboost.joblib
+```
 
 
 ```

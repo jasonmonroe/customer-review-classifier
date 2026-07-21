@@ -14,7 +14,6 @@ from sklearn.pipeline import Pipeline
 from src.pre_processing import get_text_and_labels
 from src.utils import ensure_dir
 
-
 def build_model() -> Pipeline:
     # Strong baseline for sentiment text classification
     return Pipeline(
@@ -24,13 +23,11 @@ def build_model() -> Pipeline:
         ]
     )
 
-
 def train_model(train_df: pd.DataFrame) -> Pipeline:
     x_train, y_train = get_text_and_labels(train_df)
     model = build_model()
     model.fit(x_train, y_train)
     return model
-
 
 def evaluate(model: Pipeline, test_df: pd.DataFrame) -> dict:
     x_test, y_test = get_text_and_labels(test_df)
@@ -41,14 +38,12 @@ def evaluate(model: Pipeline, test_df: pd.DataFrame) -> dict:
 
     return {"accuracy": acc, "report": report}
 
-
 def save_model(model: Pipeline, model_dir: str, model_name: str) -> str:
     out_dir = ensure_dir(model_dir)
     out_path = out_dir / model_name
     dump(model, out_path)
 
     return str(out_path)
-
 
 def load_model(path: str) -> Pipeline:
     return load(path)

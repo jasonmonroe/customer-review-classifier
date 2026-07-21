@@ -8,7 +8,7 @@
 # 
 # ## **Jason Monroe**
 # 
-# <p> ✉️ <a href="mailto:jason@jasonmonroe.com?subject='GitHub Machine Learning Customer Review Classification & Summarization'">jason@jasonmonroe.com</a></p>
+# <p> ✉️ <a href="mailto:jason@jasonmonroe.com?subject=GitHub Machine Learning Customer Review Classification & Summarization">jason@jasonmonroe.com</a></p>
 # 
 # <p>📅 September 15-28, 2025</p>
 # 

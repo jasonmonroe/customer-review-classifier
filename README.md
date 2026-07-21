@@ -1,53 +1,62 @@
 # Customer Review Classification & Summarization
 
-In the contemporary digital landscape, customer reviews serve as a critical indicator of consumer satisfaction for
-e-commerce platforms and online service providers. They provide actionable insights for continuous improvement and
-inform strategic business decisions. Aspect-based Sentiment Analysis plays a vital role in this context by enabling
-fine-grained evaluation of customer feedback, isolating sentiments related to specific features or attributes of a
-product or service, such as the display quality, keyboard responsiveness, or customer support of a laptop.
+![Hero Image](data/cust-rev-class-summ-hero.png)
 
-Furthermore, the emergence of Large Language Models (LLMs) has fundamentally transformed the approach businesses take
-towards summarizing customer reviews and case documents. Leveraging LLMs facilitates the rapid and accurate extraction
-of core sentiments from extensive feedback, thereby optimizing the evaluation process and supporting the refinement of
-products and services. This capability significantly enhances operational efficiency and contributes to improved
-customer satisfaction, higher sales, and increased revenue.
+In the contemporary digital landscape, customer reviews serve as a critical indicator of consumer satisfaction for e-commerce platforms and online service providers. Aspect-based Sentiment Analysis enables fine-grained evaluation of customer feedback by isolating sentiments related to specific features or attributes (e.g., display quality, keyboard responsiveness, or customer support).
 
-This project also focuses on fine-tuning LLMs to improve the accuracy and relevance of generated summaries. By training
-these models on domain-specific datasets, the quality of output is elevated, making the summaries more meaningful and
-practical for business applications.
+Leveraging Large Language Models (LLMs) facilitates rapid, accurate extraction of core sentiments from feedback, optimizing evaluation processes and supporting product refinements. This project focuses on utilizing and fine-tuning open-source LLMs to automate aspect-based classification and summarization of customer reviews.
 
-Engaging in this final project on Customer Review Aspect-based Classification and Summarization—with a particular
-emphasis on model fine-tuning—provides essential machine learning expertise transferable to real-world business
-challenges. Through hands-on implementation with open-source LLMs, participants gain the necessary skills to build
-effective solutions that can serve as a robust proof-of-concept, laying the groundwork for scalable deployment and
-integration in production environments.
+---
 
-Project Objective
-This project leverages a Large Language Model to automate the aspect-based classification and summarization of customer
-reviews for business applications. The primary objectives are to predict overall review sentiment, determine
-aspect-level sentiment, and generate comprehensive summaries of customer feedback. Model performance will be rigorously
-evaluated using established assessment methodologies to ensure accuracy and reliability across the specified tasks.
+## Table of Contents
 
+- [Project Objectives](#project-objectives)
+- [Project Structure](#project-structure)
+- [Setup and Installation](#setup-and-installation)
+- [Usage & CLI Options](#usage--cli-options)
+  - [Basic Execution](#basic-execution)
+  - [Command-Line Arguments](#command-line-arguments)
+  - [Usage Examples](#usage-examples)
+- [License](#license)
+
+---
+
+## Project Objectives
+
+- **Overall Sentiment Prediction:** Classify general sentiment across customer review data.
+- **Aspect-Level Sentiment Analysis:** Extract and classify granular sentiments tied to specific product/service attributes.
+- **Automated Summarization:** Generate concise, actionable summaries of customer feedback using LLMs.
+- **Model Fine-Tuning & Evaluation:** Train and evaluate models on domain-specific datasets to improve accuracy and operational relevance.
+
+---
+
+## Project Structure
 
 ```text
 customer-review-classifier/
-├── main.py                     # Application entry point
+├── main.py                     # CLI entry point for data seeding, EDA, and model execution
 ├── requirements.txt            # Python dependencies
-├── data/                       # Data storage (sample_data.csv, etc.)
-│   ├── source_data.csv        # Sample data file
+├── data/                       # Dataset storage
+│   ├── hero.png                # Hero graphic / banner image
+│   └── source_data.csv         # Standard input dataset
 ├── models/
-│   ├── sentiment_model.joblib # Model definition for ADA Boost Classifier
+│   └── sentiment_model.joblib  # Exported model artifact (AdaBoost / Classifier)
 ├── src/
-│   ├── config.py           # Configuration constants
-│   ├── eda.py              # Exploratory Data Analysis logic
-│   ├── modeling.py         # Data model helper functions
-│   ├── pre_processing.py   # Handles data loading and preprocessing
-│   └── seeder.py           # Creates fake data to test with if requested
-│   └── utils.py            # Helper functions and plotting
-└── venv/                    # Virtual environment
-```
+│   ├── config.py               # Application configurations and constants
+│   ├── eda.py                  # Exploratory Data Analysis module
+│   ├── modeling.py             # Model training, prediction, and helper functions
+│   ├── pre_processing.py      # Data loading and cleaning pipelines
+│   ├── seeder.py               # Synthetic dataset generator module
+│   └── utils.py                # Logging, plotting, and common utilities
+└── venv/                       # Virtual environment (git-ignored)
+
 
 ## Setup and Installation
+
+```
+git clone [https://github.com/your-username/customer-review-classifier.git](https://github.com/your-username/customer-review-classifier.git)
+cd customer-review-classifier
+```
 
 1. **Create a virtual environment:**
    ```bash
@@ -65,5 +74,42 @@ customer-review-classifier/
 
 ## Run script
 ```
++------------------------------------------------------------------------------------------------------------------+
+| Flag         | Type                 | Default              | Description                                          |
++------------------------------------------------------------------------------------------------------------------+
+| --seed       | flag                 | False                | Triggers the seeder to generate synthetic dataset at data/seeder_data.csv.
+| --seed-value | int                  | None                 | Optional integer seed value for Random Number Generator (RNG) when seeding data.
+| --eda        | flag                 | False                | Performs Exploratory Data Analysis and outputs dataset summary overview statistics.
+| --data       | str                  | data/source_data.csv | File path to input CSV data file.
+| --test-size  | float                | 0.2                  | Fraction of dataset to allocate for model testing split (range: 0.0 to 1.0).
+| --model-dir  | str                  | Config default       | Target directory where the trained model artifact will be saved.
+| --model-name | str                  | Config default       | Output filename for the saved model artifact.
++------------------------------------------------------------------------------------------------------------------+
+
+Usage Examples
+1. Standard Run with Default Parameters
+Runs the default pipeline using data/source_data.csv:
+
+Bash
 python main.py
+2. Generate Synthetic Data with a Specific Seed
+Runs the seeder utility to create synthetic data using a fixed random seed for reproducibility:
+
+Bash
+python main.py --seed --seed-value 42
+3. Run Exploratory Data Analysis (EDA)
+Prints summary statistics and analysis for a specified CSV dataset:
+
+Bash
+python main.py --eda --data data/source_data.csv
+4. Train Model with Custom Dataset and Split Configuration
+Train the classification model using custom data, test split ratio, and save destination:
+
+Bash
+python main.py --data data/seeder_data.csv --test-size 0.25 --model-dir models/ --model-name sentiment_model.joblib
+5. Combined Workflow (EDA + Custom Train/Test Split)
+Bash
+python main.py --eda --test-size 0.15 --model-name custom_adaboost.joblib
+
+
 ```
